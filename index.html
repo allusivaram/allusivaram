@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment &amp; Loan Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Investment &amp; Loan Tracker</h1>
+    <p class="subtitle">Track money you have invested or lent out</p>
+  </header>
+
+  <main class="container">
+    <section class="summary" id="summary">
+      <div class="summary-card">
+        <h3>Total Invested</h3>
+        <p id="totalInvested">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Total Lent</h3>
+        <p id="totalLent">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Secured Loans</h3>
+        <p id="totalSecured">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Unsecured Loans</h3>
+        <p id="totalUnsecured">0</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="form-header">
+        <h2 id="formTitle">Add New Entry</h2>
+        <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel</button>
+      </div>
+
+      <form id="entryForm">
+        <input type="hidden" id="entryId" />
+
+        <div class="grid">
+          <div class="field">
+            <label for="type">Type *</label>
+            <select id="type" required>
+              <option value="">Select type</option>
+              <option value="investment">Investment</option>
+              <option value="loan">Loan Given</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="party">Party Name *</label>
+            <input type="text" id="party" placeholder="Person / Company" required />
+          </div>
+
+          <div class="field">
+            <label for="amount">Principal Amount *</label>
+            <input type="number" id="amount" min="0" step="0.01" required />
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="INR">INR</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="AED">AED</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="startDate">Start Date *</label>
+            <input type="date" id="startDate" required />
+          </div>
+
+          <div class="field">
+            <label for="dueDate">Expected Return / Maturity Date</label>
+            <input type="date" id="dueDate" />
+          </div>
+
+          <div class="field">
+            <label for="interestRate">Interest Rate (% p.a.)</label>
+            <input type="number" id="interestRate" min="0" step="0.01" />
+          </div>
+
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="active">Active</option>
+              <option value="partially_repaid">Partially Repaid</option>
+              <option value="closed">Closed / Repaid</option>
+              <option value="overdue">Overdue</option>
+              <option value="written_off">Written Off</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loanSection" class="hidden">
+          <h3>Loan Details</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="security">Security</label>
+              <select id="security">
+                <option value="unsecured">Unsecured</option>
+                <option value="secured">Secured</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="securityDetailsSection" class="hidden security-box">
+            <h4>Security Details</h4>
+            <div class="grid">
+              <div class="field">
+                <label for="securityType">Security Type *</label>
+                <select id="securityType">
+                  <option value="">Select</option>
+                  <option value="property">Property / Real Estate</option>
+                  <option value="gold">Gold / Jewellery</option>
+                  <option value="vehicle">Vehicle</option>
+                  <option value="shares">Shares / Securities</option>
+                  <option value="fixed_deposit">Fixed Deposit</option>
+                  <option value="cheque">Post-dated Cheque</option>
+                  <option value="guarantor">Personal Guarantor</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="securityValue">Estimated Value</label>
+                <input type="number" id="securityValue" min="0" step="0.01" />
+              </div>
+
+              <div class="field full">
+                <label for="securityDescription">Description *</label>
+                <textarea id="securityDescription" rows="2" placeholder="e.g. Flat at 123 Main St, Gold chain 50g, etc."></textarea>
+              </div>
+
+              <div class="field full">
+                <label for="securityDocuments">Documents Held</label>
+                <textarea id="securityDocuments" rows="2" placeholder="e.g. Original sale deed, signed promissory note, blank cheque #..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="investmentSection" class="hidden">
+          <h3>Investment Details</h3>
+          <div class="grid">
+            <div class="field">
+              <label for="investmentType">Investment Type</label>
+              <select id="investmentType">
+                <option value="">Select</option>
+                <option value="stocks">Stocks / Equity</option>
+                <option value="mutual_fund">Mutual Fund</option>
+                <option value="bond">Bond / Debenture</option>
+                <option value="fd">Fixed Deposit</option>
+                <option value="real_estate">Real Estate</option>
+                <option value="business">Business Equity</option>
+                <option value="crypto">Crypto</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="expectedReturn">Expected Return (%)</label>
+              <input type="number" id="expectedReturn" min="0" step="0.01" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="2"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save Entry</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>All Entries</h2>
+        <div class="filters">
+          <select id="filterType">
+            <option value="all">All Types</option>
+            <option value="investment">Investments</option>
+            <option value="loan">Loans</option>
+          </select>
+          <select id="filterStatus">
+            <option value="all">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="partially_repaid">Partially Repaid</option>
+            <option value="closed">Closed</option>
+            <option value="overdue">Overdue</option>
+            <option value="written_off">Written Off</option>
+          </select>
+          <input type="text" id="searchBox" placeholder="Search party / notes..." />
+          <button type="button" id="exportBtn" class="btn btn-secondary">Export JSON</button>
+          <button type="button" id="importBtn" class="btn btn-secondary">Import</button>
+          <input type="file" id="importFile" accept="application/json" class="hidden" />
+        </div>
+      </div>
+
+      <div id="entriesList" class="entries"></div>
+      <p id="emptyState" class="empty">No entries yet. Add your first investment or loan above.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

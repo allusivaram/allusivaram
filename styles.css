@@ -1,0 +1,400 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: #fff;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 6px;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #3b82f6;
+}
+
+.summary-card h3 {
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.summary-card p {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 4px;
+  color: #111827;
+}
+
+.form-section,
+.list-section {
+  background: #fff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+.form-header,
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-section h2,
+.list-section h2 {
+  font-size: 1.2rem;
+  color: #1f2937;
+}
+
+.form-section h3 {
+  font-size: 1rem;
+  margin: 16px 0 10px;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 4px;
+}
+
+.form-section h4 {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #4b5563;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.security-box {
+  background: #fef3c7;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+  border: 1px solid #fbbf24;
+}
+
+.form-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filters select,
+.filters input {
+  font-size: 0.85rem;
+}
+
+.entries {
+  display: grid;
+  gap: 12px;
+}
+
+.entry-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+  border-left: 4px solid #6b7280;
+}
+
+.entry-card.investment {
+  border-left-color: #10b981;
+}
+
+.entry-card.loan {
+  border-left-color: #f59e0b;
+}
+
+.entry-card.loan.secured {
+  border-left-color: #8b5cf6;
+}
+
+.entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.entry-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.entry-amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge-investment {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-loan {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-secured {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.badge-unsecured {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-status-active {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-status-closed {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge-status-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-status-partially_repaid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-status-written_off {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+.entry-details {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 6px 16px;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.entry-details strong {
+  color: #1f2937;
+}
+
+.security-info {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fef3c7;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  border: 1px dashed #fbbf24;
+}
+
+.security-info h5 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #92400e;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+
+.notes {
+  margin-top: 8px;
+  font-style: italic;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 30px;
+  font-style: italic;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.4rem;
+  }
+  .list-header,
+  .form-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters {
+    flex-direction: column;
+  }
+}
